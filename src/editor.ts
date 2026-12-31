@@ -5,11 +5,30 @@ import {
   editorViewOptionsCtx,
   rootCtx,
 } from '@milkdown/core';
+import { highlight, highlightPluginConfig } from '@milkdown/plugin-highlight';
 import { history } from '@milkdown/plugin-history';
 import { listener, listenerConfigCtx, listenerCtx } from '@milkdown/plugin-listener';
 import { commonmark } from '@milkdown/preset-commonmark';
 import { gfm, taskCheckboxPlugin } from '@milkdown/preset-gfm';
 import { getMarkdown, replaceAll } from '@milkdown/utils';
+import { common, createLowlight } from 'lowlight';
+import { createParser, type Parser } from 'prosemirror-highlight/lowlight';
+
+function createSafeLowlightParser(): Parser {
+  const lowlight = createLowlight(common);
+  const parse = createParser(lowlight);
+
+  return (options) => {
+    const language = options.language?.trim().toLowerCase();
+    // Skip auto-detection on untagged blocks and avoid throwing on unknown languages
+    if (!language || !lowlight.registered(language)) {
+      return [];
+    }
+    return parse({ ...options, language });
+  };
+}
+
+const codeBlockHighlightParser = createSafeLowlightParser();
 
 export type MarkdownEditorController = {
   setMarkdown: (markdown: string) => void;
@@ -46,9 +65,13 @@ export async function createMarkdownEditor({
     .use(commonmark)
     .use(gfm)
     .use(taskCheckboxPlugin)
+    .use(highlight)
     .use(history)
     .use(listener)
     .config((ctx) => {
+      ctx.set(highlightPluginConfig.key, {
+        parser: codeBlockHighlightParser,
+      });
       // Zero debounce here so `isSyncing` guards programmatic updates deterministically.
       // Auto-save debouncing is handled at the app layer.
       ctx.set(listenerConfigCtx, { debounce: 0 });

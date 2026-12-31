@@ -521,6 +521,10 @@ export function App() {
       if (editorToDestroy) {
         void editorToDestroy.destroy();
       }
+
+      const sourceToDestroy = sourceView;
+      sourceView = null;
+      sourceToDestroy?.destroy();
     };
   });
 

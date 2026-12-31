@@ -1,0 +1,25 @@
+{
+  "name": "mymd",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@milkdown/core": "^7.28.1",
+    "@milkdown/plugin-history": "^7.28.1",
+    "@milkdown/plugin-listener": "^7.28.1",
+    "@milkdown/preset-commonmark": "^7.28.1",
+    "@milkdown/preset-gfm": "^7.28.1",
+    "@milkdown/utils": "^7.28.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

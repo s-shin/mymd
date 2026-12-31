@@ -31,6 +31,19 @@
   --shadow-modal: 0 24px 64px -16px rgba(15, 23, 42, 0.22), 0 4px 16px -4px rgba(15, 23, 42, 0.08);
   --shadow-toast: 0 10px 28px -8px rgba(15, 23, 42, 0.2);
 
+  --syntax-comment: #6e7781;
+  --syntax-keyword: #b42318;
+  --syntax-string: #0e6f4a;
+  --syntax-number: #9a4a00;
+  --syntax-title: #1d4ed8;
+  --syntax-attr: #0f5f78;
+  --syntax-type: #7c4d00;
+  --syntax-tag: #0e6f4a;
+  --syntax-add: #116329;
+  --syntax-add-bg: rgba(22, 163, 74, 0.12);
+  --syntax-del: #9a1b1b;
+  --syntax-del-bg: rgba(220, 38, 38, 0.1);
+
   --font-sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans',
     'Yu Gothic UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -74,6 +87,19 @@
 
     --shadow-modal: 0 28px 72px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06);
     --shadow-toast: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+
+    --syntax-comment: #858d99;
+    --syntax-keyword: #ff8e80;
+    --syntax-string: #7ee2b8;
+    --syntax-number: #f6b26b;
+    --syntax-title: #8ab4f8;
+    --syntax-attr: #76d0df;
+    --syntax-type: #e5c07b;
+    --syntax-tag: #7ee2b8;
+    --syntax-add: #7ee2b8;
+    --syntax-add-bg: rgba(74, 222, 128, 0.14);
+    --syntax-del: #ff9492;
+    --syntax-del-bg: rgba(248, 113, 113, 0.14);
   }
 }
 
@@ -322,25 +348,9 @@ textarea {
   flex-direction: column;
 }
 
-.mymd-source-textarea {
+.source-pane .cm-editor {
   flex: 1;
   width: 100%;
-  min-height: calc(100vh - var(--header-height) - 160px);
-  padding: 0;
-  margin: 0;
-  border: none;
-  outline: none;
-  resize: none;
-  background: transparent;
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.75;
-  tab-size: 2;
-}
-
-.mymd-source-textarea::placeholder {
-  color: var(--text-muted);
 }
 
 /* ==========================================================================
@@ -581,6 +591,7 @@ img.ProseMirror-separator {
 }
 
 .ProseMirror pre {
+  position: relative;
   margin: 1.2em 0;
   padding: 16px 18px;
   border-radius: var(--radius-md);
@@ -592,10 +603,109 @@ img.ProseMirror-separator {
   line-height: 1.65;
 }
 
+.ProseMirror pre[data-language] {
+  padding-top: 28px;
+}
+
+.ProseMirror pre[data-language]::before {
+  content: attr(data-language);
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
 .ProseMirror pre code {
   padding: 0;
   background: transparent;
   font-size: inherit;
+}
+
+/* Lowlight / Highlight.js tokens (code blocks) */
+.ProseMirror pre code .hljs-comment,
+.ProseMirror pre code .hljs-quote {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+.ProseMirror pre code .hljs-keyword,
+.ProseMirror pre code .hljs-selector-tag,
+.ProseMirror pre code .hljs-subst,
+.ProseMirror pre code .hljs-doctag,
+.ProseMirror pre code .hljs-operator,
+.ProseMirror pre code .hljs-meta-keyword {
+  color: var(--syntax-keyword);
+}
+
+.ProseMirror pre code .hljs-string,
+.ProseMirror pre code .hljs-regexp,
+.ProseMirror pre code .hljs-template-variable,
+.ProseMirror pre code .hljs-variable.language_ {
+  color: var(--syntax-string);
+}
+
+.ProseMirror pre code .hljs-number,
+.ProseMirror pre code .hljs-literal,
+.ProseMirror pre code .hljs-symbol,
+.ProseMirror pre code .hljs-bullet,
+.ProseMirror pre code .hljs-meta {
+  color: var(--syntax-number);
+}
+
+.ProseMirror pre code .hljs-title,
+.ProseMirror pre code .hljs-title.function_,
+.ProseMirror pre code .hljs-section {
+  color: var(--syntax-title);
+}
+
+.ProseMirror pre code .hljs-attr,
+.ProseMirror pre code .hljs-attribute,
+.ProseMirror pre code .hljs-property,
+.ProseMirror pre code .hljs-variable,
+.ProseMirror pre code .hljs-params,
+.ProseMirror pre code .hljs-link {
+  color: var(--syntax-attr);
+}
+
+.ProseMirror pre code .hljs-type,
+.ProseMirror pre code .hljs-built_in,
+.ProseMirror pre code .hljs-class .hljs-title,
+.ProseMirror pre code .hljs-title.class_,
+.ProseMirror pre code .hljs-selector-class,
+.ProseMirror pre code .hljs-selector-id {
+  color: var(--syntax-type);
+}
+
+.ProseMirror pre code .hljs-name,
+.ProseMirror pre code .hljs-tag,
+.ProseMirror pre code .hljs-selector-attr,
+.ProseMirror pre code .hljs-selector-pseudo {
+  color: var(--syntax-tag);
+}
+
+.ProseMirror pre code .hljs-addition {
+  color: var(--syntax-add);
+  background: var(--syntax-add-bg);
+}
+
+.ProseMirror pre code .hljs-deletion {
+  color: var(--syntax-del);
+  background: var(--syntax-del-bg);
+}
+
+.ProseMirror pre code .hljs-emphasis {
+  font-style: italic;
+}
+
+.ProseMirror pre code .hljs-strong {
+  font-weight: 650;
 }
 
 .ProseMirror hr {

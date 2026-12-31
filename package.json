@@ -11,13 +11,24 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/language-data": "^6.5.2",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
     "@milkdown/core": "^7.28.1",
+    "@milkdown/plugin-highlight": "^7.28.1",
     "@milkdown/plugin-history": "^7.28.1",
     "@milkdown/plugin-listener": "^7.28.1",
     "@milkdown/preset-commonmark": "^7.28.1",
     "@milkdown/preset-gfm": "^7.28.1",
     "@milkdown/utils": "^7.28.1",
     "@solidjs/web": "^2.0.6",
+    "lowlight": "^3.3.0",
+    "prosemirror-highlight": "^0.18.2",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {

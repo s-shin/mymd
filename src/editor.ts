@@ -5,14 +5,17 @@ import {
   editorViewOptionsCtx,
   rootCtx,
 } from '@milkdown/core';
+import { cursor } from '@milkdown/plugin-cursor';
 import { highlight, highlightPluginConfig } from '@milkdown/plugin-highlight';
 import { history } from '@milkdown/plugin-history';
 import { listener, listenerConfigCtx, listenerCtx } from '@milkdown/plugin-listener';
+import { trailing } from '@milkdown/plugin-trailing';
 import { commonmark } from '@milkdown/preset-commonmark';
 import { gfm, taskCheckboxPlugin } from '@milkdown/preset-gfm';
 import { getMarkdown, replaceAll } from '@milkdown/utils';
 import { common, createLowlight } from 'lowlight';
 import { createParser, type Parser } from 'prosemirror-highlight/lowlight';
+import { codeBlockExitShortcut, codeBlockView } from './code-block-view';
 
 function createSafeLowlightParser(): Parser {
   const lowlight = createLowlight(common);
@@ -65,7 +68,11 @@ export async function createMarkdownEditor({
     .use(commonmark)
     .use(gfm)
     .use(taskCheckboxPlugin)
+    .use(codeBlockView)
+    .use(codeBlockExitShortcut)
     .use(highlight)
+    .use(cursor)
+    .use(trailing)
     .use(history)
     .use(listener)
     .config((ctx) => {

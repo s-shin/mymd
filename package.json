@@ -16,9 +16,12 @@
     "@milkdown/plugin-listener": "^7.28.1",
     "@milkdown/preset-commonmark": "^7.28.1",
     "@milkdown/preset-gfm": "^7.28.1",
-    "@milkdown/utils": "^7.28.1"
+    "@milkdown/utils": "^7.28.1",
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6"
   },
   "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }

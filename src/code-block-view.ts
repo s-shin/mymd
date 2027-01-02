@@ -79,9 +79,13 @@ export const codeBlockView = $view(codeBlockSchema.node, () => {
     header.className = 'mymd-code-block-header';
     header.contentEditable = 'false';
 
+    const langWrap = document.createElement('span');
+    langWrap.className = 'mymd-code-block-lang-wrap';
+
     const langInput = document.createElement('input');
     langInput.type = 'text';
     langInput.className = 'mymd-code-block-lang';
+    langInput.size = 1;
     langInput.setAttribute('list', LANGUAGE_DATALIST_ID);
     langInput.placeholder = 'plain';
     langInput.spellcheck = false;
@@ -95,7 +99,8 @@ export const codeBlockView = $view(codeBlockSchema.node, () => {
     code.spellcheck = false;
     pre.appendChild(code);
 
-    header.appendChild(langInput);
+    langWrap.appendChild(langInput);
+    header.appendChild(langWrap);
     wrapper.append(header, pre);
 
     const syncLanguageAttrs = (language: string): void => {
@@ -146,10 +151,9 @@ export const codeBlockView = $view(codeBlockSchema.node, () => {
         : ''
     );
 
-    // Clear input width nicely by fitting content via native size attribute
+    // Mirror current text (or placeholder) into data-value so the CSS grid sizer matches exact font metrics
     const syncInputWidth = (): void => {
-      const len = Math.max((langInput.value || langInput.placeholder).length, 4);
-      langInput.size = Math.min(len + 1, 20);
+      langWrap.dataset.value = langInput.value || langInput.placeholder;
     };
     syncInputWidth();
 

@@ -637,20 +637,43 @@ img.ProseMirror-separator {
   user-select: none;
 }
 
-.ProseMirror .mymd-code-block-lang {
+.ProseMirror .mymd-code-block-lang-wrap {
+  display: inline-grid;
+  align-items: center;
   min-width: 48px;
-  max-width: 180px;
+  max-width: 220px;
+}
+
+.ProseMirror .mymd-code-block-lang-wrap::after,
+.ProseMirror .mymd-code-block-lang {
+  grid-area: 1 / 1;
   padding: 2px 7px;
   border: 1px solid transparent;
-  border-radius: 5px;
-  background: transparent;
-  color: var(--text-secondary);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;
+  white-space: pre;
+}
+
+.ProseMirror .mymd-code-block-lang-wrap::after {
+  content: attr(data-value) ' ';
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ProseMirror .mymd-code-block-lang {
+  width: 100%;
+  min-width: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
   text-align: right;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ProseMirror .mymd-code-block-lang::-webkit-calendar-picker-indicator {
+  display: none !important;
 }
 
 .ProseMirror .mymd-code-block-lang::placeholder {

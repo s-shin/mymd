@@ -15,6 +15,7 @@ import {
 } from '../storage';
 import type { Note } from '../types';
 import { IconPlus, IconSearch, IconTrash } from './icons';
+import styles from './QuickPicker.module.css';
 
 export type QuickPickerProps = {
   open: boolean;
@@ -77,7 +78,7 @@ export function QuickPicker(props: QuickPickerProps) {
 
   function scrollSelectedIntoView(index: number): void {
     if (!listEl) return;
-    const rows = listEl.querySelectorAll<HTMLDivElement>('.picker-item');
+    const rows = listEl.querySelectorAll<HTMLDivElement>('[role="option"]');
     rows[index]?.scrollIntoView({ block: 'nearest' });
   }
 
@@ -187,7 +188,7 @@ export function QuickPicker(props: QuickPickerProps) {
   return (
     <dialog
       id="quick-picker-dialog"
-      class="picker-dialog"
+      class={styles.dialog}
       aria-label="メモを切り替え"
       ref={(el) => (dialogEl = el)}
       onClick={(event) => {
@@ -202,14 +203,14 @@ export function QuickPicker(props: QuickPickerProps) {
         }
       }}
     >
-      <div class="picker-panel">
-        <div class="picker-search-row">
-          <span class="picker-search-icon">
+      <div class={styles.panel}>
+        <div class={styles.searchRow}>
+          <span class={styles.searchIcon}>
             <IconSearch />
           </span>
           <input
             id="picker-search-input"
-            class="picker-search-input"
+            class={styles.searchInput}
             type="text"
             placeholder="タイトル・本文でメモを検索…"
             autocomplete="off"
@@ -225,7 +226,7 @@ export function QuickPicker(props: QuickPickerProps) {
           />
           <button
             id="picker-new-btn"
-            class="picker-new-btn"
+            class={styles.newBtn}
             type="button"
             title="新規メモを作成"
             onClick={handleCreate}
@@ -237,7 +238,7 @@ export function QuickPicker(props: QuickPickerProps) {
 
         <div
           id="picker-list"
-          class="picker-list"
+          class={styles.list}
           role="listbox"
           aria-label="メモ一覧"
           ref={(el) => (listEl = el)}
@@ -245,11 +246,11 @@ export function QuickPicker(props: QuickPickerProps) {
           <For
             each={filteredNotes()}
             fallback={
-              <div class="picker-empty">
+              <div class={styles.empty}>
                 <p>一致するメモが見つかりません</p>
                 <button
                   type="button"
-                  class="picker-empty-btn"
+                  class={styles.emptyBtn}
                   onClick={handleCreate}
                 >
                   新しいメモを作成
@@ -260,10 +261,9 @@ export function QuickPicker(props: QuickPickerProps) {
             {(note, index) => (
               <div
                 class={[
-                  'picker-item',
+                  styles.item,
                   {
-                    'is-selected': selectedIndex() === index(),
-                    'is-current': note.id === props.activeNoteId,
+                    [styles.isSelected]: selectedIndex() === index(),
                   },
                 ]}
                 role="option"
@@ -277,23 +277,23 @@ export function QuickPicker(props: QuickPickerProps) {
               >
                 <button
                   type="button"
-                  class="picker-item-main"
+                  class={styles.itemMain}
                   tabindex={-1}
                   onClick={() => handleSelect(note.id)}
                 >
-                  <div class="picker-item-title-row">
-                    <span class="picker-item-title">
+                  <div class={styles.itemTitleRow}>
+                    <span class={styles.itemTitle}>
                       {extractTitle(note.content)}
                     </span>
                     <Show when={note.id === props.activeNoteId}>
-                      <span class="picker-current-badge">編集中</span>
+                      <span class={styles.currentBadge}>編集中</span>
                     </Show>
                   </div>
-                  <div class="picker-item-bottom">
-                    <span class="picker-item-excerpt">
+                  <div class={styles.itemBottom}>
+                    <span class={styles.itemExcerpt}>
                       {extractExcerpt(note.content) || '本文なし'}
                     </span>
-                    <span class="picker-item-time">
+                    <span class={styles.itemTime}>
                       {formatTimestamp(note.updatedAt)}
                     </span>
                   </div>
@@ -302,8 +302,8 @@ export function QuickPicker(props: QuickPickerProps) {
                 <button
                   type="button"
                   class={[
-                    'picker-delete-btn',
-                    { 'is-confirming': pendingDeleteId() === note.id },
+                    styles.deleteBtn,
+                    { [styles.isConfirming]: pendingDeleteId() === note.id },
                   ]}
                   aria-label={
                     pendingDeleteId() === note.id
@@ -330,11 +330,11 @@ export function QuickPicker(props: QuickPickerProps) {
           </For>
         </div>
 
-        <div class="picker-footer">
-          <span class="picker-count" id="picker-count">
+        <div class={styles.footer}>
+          <span id="picker-count">
             {countLabel()}
           </span>
-          <div class="picker-hints">
+          <div class={styles.hints}>
             <span>
               <kbd>↑</kbd>
               <kbd>↓</kbd> 選択

@@ -2,6 +2,7 @@ import { codeBlockSchema } from '@milkdown/preset-commonmark';
 import { exitCode } from '@milkdown/prose/commands';
 import { TextSelection } from '@milkdown/prose/state';
 import { $shortcut, $view } from '@milkdown/utils';
+import styles from './code-block-view.module.css';
 
 const LANGUAGE_DATALIST_ID = 'mymd-code-languages';
 
@@ -73,18 +74,18 @@ export const codeBlockView = $view(codeBlockSchema.node, () => {
     let currentNode = initialNode;
 
     const wrapper = document.createElement('div');
-    wrapper.className = 'mymd-code-block';
+    wrapper.className = styles.block;
 
     const header = document.createElement('div');
-    header.className = 'mymd-code-block-header';
+    header.className = styles.header;
     header.contentEditable = 'false';
 
     const langWrap = document.createElement('span');
-    langWrap.className = 'mymd-code-block-lang-wrap';
+    langWrap.className = styles.langWrap;
 
     const langInput = document.createElement('input');
     langInput.type = 'text';
-    langInput.className = 'mymd-code-block-lang';
+    langInput.className = styles.langInput;
     langInput.size = 1;
     langInput.setAttribute('list', LANGUAGE_DATALIST_ID);
     langInput.placeholder = 'plain';
@@ -93,7 +94,7 @@ export const codeBlockView = $view(codeBlockSchema.node, () => {
     langInput.setAttribute('aria-label', 'コードブロックの言語');
 
     const pre = document.createElement('pre');
-    pre.className = 'mymd-code-block-pre';
+    pre.className = styles.pre;
 
     const code = document.createElement('code');
     code.spellcheck = false;

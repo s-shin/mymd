@@ -7,6 +7,7 @@ import {
   IconEye,
   IconUpload,
 } from './icons';
+import styles from './Header.module.css';
 
 export type HeaderProps = {
   title: string;
@@ -38,11 +39,11 @@ export function Header(props: HeaderProps) {
   const isSource = () => props.mode === 'source';
 
   return (
-    <header class="app-header">
-      <div class="header-left">
+    <header class={styles.header}>
+      <div class={styles.left}>
         <button
           id="note-title-btn"
-          class="title-button"
+          class={styles.titleButton}
           type="button"
           title={`メモを切り替え (${props.modLabel}K)`}
           aria-label={`現在のメモ: ${props.title}（クリックして切り替え）`}
@@ -50,40 +51,39 @@ export function Header(props: HeaderProps) {
           aria-controls="quick-picker-dialog"
           onClick={() => props.onTogglePicker()}
         >
-          <span id="note-title-text" class="title-text">
+          <span id="note-title-text" class={styles.titleText}>
             {props.title}
           </span>
-          <span class="title-chevron">
+          <span class={styles.titleChevron}>
             <IconChevron />
           </span>
-          <kbd class="header-kbd">{props.modLabel}K</kbd>
+          <kbd class={styles.kbd}>{props.modLabel}K</kbd>
         </button>
       </div>
 
-      <div class="header-right">
+      <div class={styles.right}>
         <span
           id="save-status"
           class={[
-            'save-status',
+            styles.saveStatus,
             {
-              'is-saved': props.saveStatus === 'saved',
-              'is-saving': props.saveStatus === 'saving',
-              'is-error': props.saveStatus === 'error',
+              [styles.isSaving]: props.saveStatus === 'saving',
+              [styles.isError]: props.saveStatus === 'error',
             },
           ]}
           role="status"
           aria-live="polite"
           title={statusTitle()}
         >
-          <span class="save-dot" aria-hidden="true" />
-          <span id="save-status-text" class="save-status-text">
+          <span class={styles.saveDot} aria-hidden="true" />
+          <span id="save-status-text" class={styles.saveStatusText}>
             {statusLabel()}
           </span>
         </span>
 
         <button
           id="mode-toggle-btn"
-          class={['header-btn', { 'is-active': isSource() }]}
+          class={[styles.modeBtn, { [styles.isActive]: isSource() }]}
           type="button"
           title={
             isSource()
@@ -93,21 +93,21 @@ export function Header(props: HeaderProps) {
           aria-pressed={isSource() ? 'true' : 'false'}
           onClick={() => props.onToggleMode()}
         >
-          <span id="mode-toggle-icon" class="btn-icon">
+          <span id="mode-toggle-icon" class={styles.btnIcon}>
             <Show when={isSource()} fallback={<IconCode />}>
               <IconEye />
             </Show>
           </span>
-          <span id="mode-toggle-label" class="btn-label">
+          <span id="mode-toggle-label" class={styles.btnLabel}>
             {isSource() ? 'リッチ' : 'ソース'}
           </span>
         </button>
 
-        <div class="header-divider" aria-hidden="true" />
+        <div class={styles.divider} aria-hidden="true" />
 
         <button
           id="import-btn"
-          class="header-icon-btn"
+          class={styles.iconBtn}
           type="button"
           title=".md / .txt をインポート"
           aria-label=".md または .txt ファイルをインポート"
@@ -117,7 +117,7 @@ export function Header(props: HeaderProps) {
         </button>
         <button
           id="export-btn"
-          class="header-icon-btn"
+          class={styles.iconBtn}
           type="button"
           title="現在のメモを .md でエクスポート"
           aria-label="現在のメモを .md でエクスポート"

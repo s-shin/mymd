@@ -1,0 +1,89 @@
+.block {
+  margin: 1.2em 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-code) 82%, var(--bg-subtle));
+  user-select: none;
+}
+
+.langWrap {
+  display: inline-grid;
+  align-items: center;
+  min-width: 32px;
+  max-width: 220px;
+}
+
+.langWrap::after,
+.langInput {
+  grid-area: 1 / 1;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+.langWrap::after {
+  content: attr(data-value);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Reserve a hair of trailing space only while editing so resting pills stay symmetric */
+.langWrap:focus-within::after {
+  content: attr(data-value) ' ';
+}
+
+.langInput {
+  width: 100%;
+  min-width: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.langInput::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+.langInput::placeholder {
+  color: var(--text-muted);
+}
+
+.langInput:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.langInput:focus {
+  outline: none;
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  color: var(--text);
+  text-align: left;
+}
+
+.pre {
+  margin: 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+}

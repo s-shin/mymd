@@ -1,6 +1,7 @@
 import { render } from '@solidjs/web';
 import { App } from './App';
-import './style.css';
+import './styles/tokens.css';
+import './styles/editor.css';
 
 const appRoot = document.querySelector<HTMLDivElement>('#app');
 if (!appRoot) {
